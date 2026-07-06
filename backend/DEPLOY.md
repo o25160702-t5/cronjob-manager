@@ -16,7 +16,7 @@ npm run build
 npm start                # Next.js production server
 ```
 
-The backend auto-loads a `.env` file from the working directory (no dotenv dependency). Shell/CI env vars take precedence over `.env`.
+Backend and frontend share one repo-root `.env` by default (no dotenv dependency). Set `SHARED_ENV_FILE=/absolute/path/to/.env` for both processes if your process manager stores secrets elsewhere. Shell/CI env vars take precedence over file values.
 
 ## Environment variables
 
@@ -43,7 +43,7 @@ The backend auto-loads a `.env` file from the working directory (no dotenv depen
 
 **base64 → raw fallback:** any JSON ENV (`FIREBASE_SERVICE_ACCOUNT`, `TINYAUTH_USERS`, `EXEC_ALLOWED`) may be given as raw JSON, base64, or (for the service account) a file path. Recommend base64 in prod/CI.
 
-Frontend env (`.env.local`):
+Shared frontend env values (same repo-root `.env`):
 
 | Variable | Description |
 |---|---|
@@ -80,8 +80,7 @@ Multi-stage Dockerfile; healthcheck `GET /health`. Bake `handlers/` into the ima
 
 Use these files as the deployment contract:
 
-- `backend/.env.production.example` — backend production variables.
-- `frontend/.env.production.example` — frontend production variables.
+- `.env.production.example` — shared backend + frontend production variables for one-machine deployment.
 - `.github/workflows/ci.yml` — GitHub Actions test/build workflow.
 - `azure-pipelines.yml` — Azure Pipelines equivalent.
 - `scripts/print-secret-commands.sh` — prints GitHub/Azure secret setup commands.
@@ -89,6 +88,7 @@ Use these files as the deployment contract:
 Minimum flow:
 
 ```bash
+cp .env.production.example .env # then fill secrets, or set SHARED_ENV_FILE
 ./scripts/print-secret-commands.sh
 cd backend && npm ci && npm run ci
 cd ../frontend && npm ci && npm run ci
