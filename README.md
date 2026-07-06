@@ -4,6 +4,14 @@ A Node.js service that manages **multiple cronjob.org accounts**, **GitHub token
 
 > Implements [`SPEC-PLAN-cronjob-manager.md`](./SPEC-PLAN-cronjob-manager.md) with the UI from `cronjob-manager-ui.zip`.
 
+## Script-first CI/CD
+
+- Root scripts orchestrate backend/frontend checks: `npm run test`, `npm run build`, `npm run ci`.
+- Backend scripts include `test:unit`, `test:integration`, `test:smoke`, and `emulator:smoke`.
+- CI is ready in `.github/workflows/ci.yml` and `azure-pipelines.yml`.
+- Production templates live in `backend/.env.production.example` and `frontend/.env.production.example`; run `./scripts/print-secret-commands.sh` for secret setup commands.
+- See [`docs/IMPLEMENTATION-PLAN.md`](./docs/IMPLEMENTATION-PLAN.md) for the script-only rollout checklist.
+
 ---
 
 ## Repository layout
@@ -28,6 +36,14 @@ frontend/    # Next.js 14 dashboard (App Router, Tailwind)
 - **Frontend never talks to cronjob.org/providers directly.** Each UI action maps 1:1 to a `/api/...` backend endpoint. The API secret lives **server-side only** (Next proxy route) and is never exposed to the browser.
 - **RTDB is the source of truth**, configured via ENV — service-account credentials JSON (preferred) **or** legacy auth secret. A `RTDB_MODE=memory` escape hatch runs fully in-process for local/dev/demo.
 - **Every JSON ENV** is parsed with **base64 → raw fallback** so raw JSON works in dev and base64 survives shells/Docker/CI.
+
+## Script-first CI/CD
+
+- Root scripts orchestrate backend/frontend checks: `npm run test`, `npm run build`, `npm run ci`.
+- Backend scripts include `test:unit`, `test:integration`, `test:smoke`, and `emulator:smoke`.
+- CI is ready in `.github/workflows/ci.yml` and `azure-pipelines.yml`.
+- Production templates live in `backend/.env.production.example` and `frontend/.env.production.example`; run `./scripts/print-secret-commands.sh` for secret setup commands.
+- See [`docs/IMPLEMENTATION-PLAN.md`](./docs/IMPLEMENTATION-PLAN.md) for the script-only rollout checklist.
 
 ---
 
@@ -60,6 +76,14 @@ npm install
 cp .env.example .env.local  # BACKEND_URL + API_SECRET (matching the backend)
 npm run dev                 # → http://localhost:3000
 ```
+
+## Script-first CI/CD
+
+- Root scripts orchestrate backend/frontend checks: `npm run test`, `npm run build`, `npm run ci`.
+- Backend scripts include `test:unit`, `test:integration`, `test:smoke`, and `emulator:smoke`.
+- CI is ready in `.github/workflows/ci.yml` and `azure-pipelines.yml`.
+- Production templates live in `backend/.env.production.example` and `frontend/.env.production.example`; run `./scripts/print-secret-commands.sh` for secret setup commands.
+- See [`docs/IMPLEMENTATION-PLAN.md`](./docs/IMPLEMENTATION-PLAN.md) for the script-only rollout checklist.
 
 ---
 
@@ -100,6 +124,14 @@ GET  /api/exec/handlers     # available handlers
 
 **Logs:** `GET /api/logs/exec`, `GET /api/logs/jobs[?jobId=]`
 
+## Script-first CI/CD
+
+- Root scripts orchestrate backend/frontend checks: `npm run test`, `npm run build`, `npm run ci`.
+- Backend scripts include `test:unit`, `test:integration`, `test:smoke`, and `emulator:smoke`.
+- CI is ready in `.github/workflows/ci.yml` and `azure-pipelines.yml`.
+- Production templates live in `backend/.env.production.example` and `frontend/.env.production.example`; run `./scripts/print-secret-commands.sh` for secret setup commands.
+- See [`docs/IMPLEMENTATION-PLAN.md`](./docs/IMPLEMENTATION-PLAN.md) for the script-only rollout checklist.
+
 ---
 
 ## Executor & queue
@@ -112,6 +144,14 @@ GET  /api/exec/handlers     # available handlers
 
 - Secrets (cronjob.org keys, GitHub tokens, Azure PATs) are **masked** in every response (last-4), and optionally **AES-256-GCM encrypted at rest** via `SECRET_ENCRYPTION_KEY`.
 - API secret is required for every `/api` call and never leaves the server.
+
+## Script-first CI/CD
+
+- Root scripts orchestrate backend/frontend checks: `npm run test`, `npm run build`, `npm run ci`.
+- Backend scripts include `test:unit`, `test:integration`, `test:smoke`, and `emulator:smoke`.
+- CI is ready in `.github/workflows/ci.yml` and `azure-pipelines.yml`.
+- Production templates live in `backend/.env.production.example` and `frontend/.env.production.example`; run `./scripts/print-secret-commands.sh` for secret setup commands.
+- See [`docs/IMPLEMENTATION-PLAN.md`](./docs/IMPLEMENTATION-PLAN.md) for the script-only rollout checklist.
 
 ---
 

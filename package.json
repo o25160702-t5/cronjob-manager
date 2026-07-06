@@ -1,0 +1,29 @@
+{
+  "name": "cronjob-manager-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Scripts for Cronjob.org Multi-Account Manager + Executor backend/frontend deployment and CI",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "install:all": "npm ci --workspaces --include-workspace-root=false",
+    "build": "npm run build --workspace backend && npm run build --workspace frontend",
+    "typecheck": "npm run typecheck --workspace backend && npm run typecheck --workspace frontend",
+    "test": "npm run test --workspace backend",
+    "test:unit": "npm run test:unit --workspace backend",
+    "test:integration": "npm run test:integration --workspace backend",
+    "test:smoke": "npm run test:smoke --workspace backend",
+    "emulator:smoke": "npm run emulator:smoke --workspace backend",
+    "ci": "npm run typecheck --workspace backend && npm run test --workspace backend && npm run build --workspace backend && npm run build --workspace frontend",
+    "start:backend": "npm run start --workspace backend",
+    "start:frontend": "npm run start --workspace frontend",
+    "dev:backend": "npm run dev --workspace backend",
+    "dev:frontend": "npm run dev --workspace frontend"
+  },
+  "engines": {
+    "node": ">=20.11.0",
+    "npm": ">=10.0.0"
+  }
+}

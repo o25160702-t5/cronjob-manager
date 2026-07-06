@@ -400,3 +400,10 @@ coverage/
 # ── Git O-Alias helpers ───────────────────────
 .git-o-config
 .opushforce.message
+
+# Project source libraries named lib must be tracked.
+!backend/src/lib/
+!backend/src/lib/**
+!frontend/lib/
+!frontend/lib/**
+!.env.*.example

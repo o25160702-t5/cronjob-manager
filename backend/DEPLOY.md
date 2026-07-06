@@ -75,6 +75,25 @@ Lock every path to backend (service account) only. If cronjob.org (or another sy
 
 Multi-stage Dockerfile; healthcheck `GET /health`. Bake `handlers/` into the image or mount a trusted volume. The API is stateless and scales horizontally; keep the **queue consumer single-consumer** (one instance, or shard by queue path) to preserve FIFO ordering.
 
+
+## Script-only production preparation
+
+Use these files as the deployment contract:
+
+- `backend/.env.production.example` — backend production variables.
+- `frontend/.env.production.example` — frontend production variables.
+- `.github/workflows/ci.yml` — GitHub Actions test/build workflow.
+- `azure-pipelines.yml` — Azure Pipelines equivalent.
+- `scripts/print-secret-commands.sh` — prints GitHub/Azure secret setup commands.
+
+Minimum flow:
+
+```bash
+./scripts/print-secret-commands.sh
+cd backend && npm ci && npm run ci
+cd ../frontend && npm ci && npm run ci
+```
+
 ## CI
 
 `npm test` (backend) must be green — it runs entirely offline against the fake cronjob.org emulator and the in-memory RTDB, so no live services are needed in CI.
